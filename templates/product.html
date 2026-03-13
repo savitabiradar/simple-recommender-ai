@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} - AI Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🤖 AI Shop</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/products">Products</a>
+                <a href="/recommendations">For You</a>
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-shopping-cart"></i></a>
+            </div>
+            <div class="user-badge">
+                <i class="fas fa-user"></i> Guest
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Product Detail -->
+        <div class="product-detail">
+            <div class="detail-header">
+                <h1 class="detail-title">{{ product.name }}</h1>
+                <div class="detail-meta">
+                    <span><i class="fas fa-tag"></i> {{ product.category }}</span>
+                    <span><i class="fas fa-box"></i> In Stock</span>
+                </div>
+            </div>
+            
+            <div class="detail-content">
+                <div class="detail-description">
+                    <h3><i class="fas fa-info-circle"></i> Product Description</h3>
+                    <p>{{ product.description }}</p>
+                    
+                    <h3 style="margin-top: 30px;"><i class="fas fa-list"></i> Key Features</h3>
+                    <ul style="margin-left: 20px; color: #666;">
+                        <li>High quality materials</li>
+                        <li>1 year warranty</li>
+                        <li>Free shipping</li>
+                        <li>30-day returns</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-sidebar">
+                    <div class="detail-price">${{ product.price }}</div>
+                    <div class="detail-rating">
+                        <i class="fas fa-star"></i> {{ product.rating }}/5.0
+                        <span>(128 reviews)</span>
+                    </div>
+                    
+                    <button class="buy-btn" onclick="alert('Added to cart!')">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                    
+                    <a href="/products" class="back-btn">
+                        <i class="fas fa-arrow-left"></i> Back to Products
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Similar Products -->
+        {% if similar %}
+        <section class="similar-section">
+            <h2><i class="fas fa-magic"></i> Similar Products You Might Like</h2>
+            
+            <div class="product-grid">
+                {% for product in similar %}
+                <div class="product-card">
+                    <span class="product-badge">{{ product.score }}% Match</span>
+                    <div class="product-image">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">{{ product.category }}</div>
+                        <h3 class="product-title">{{ product.name }}</h3>
+                        <div class="product-price-row">
+                            <span class="product-price">${{ product.price }}</span>
+                            <span class="product-rating">
+                                <i class="fas fa-star"></i> {{ product.rating }}
+                            </span>
+                        </div>
+                        <a href="/product/{{ product.id }}" class="view-btn">
+                            <i class="fas fa-eye"></i> View Details
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>AI Recommender is your smart shopping assistant.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/products">Products</a></li>
+                    <li><a href="/recommendations">Recommendations</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> support@airecommender.com</li>
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AI Recommender. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

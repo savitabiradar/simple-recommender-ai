@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Recommendations - AI Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🤖 AI Shop</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/products">Products</a>
+                <a href="/recommendations">For You</a>
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-shopping-cart"></i></a>
+            </div>
+            <div class="user-badge">
+                <i class="fas fa-user"></i> User #{{ user_id }}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 40px; border-radius: 20px; margin: 40px 0;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 15px;">Your Personalized Recommendations</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;">Based on your browsing and purchase history</p>
+        </div>
+
+        <!-- Personalized Recommendations -->
+        <section style="margin-bottom: 60px;">
+            <div class="section-header">
+                <h2><i class="fas fa-robot"></i> AI Picks For You</h2>
+                <span class="view-all">Updated Daily</span>
+            </div>
+            
+            <div class="product-grid">
+                {% for product in personalized %}
+                <div class="product-card">
+                    <span class="product-badge">
+                        <i class="fas fa-star"></i> Recommended
+                    </span>
+                    <div class="product-image">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">{{ product.category }}</div>
+                        <h3 class="product-title">{{ product.name }}</h3>
+                        <div class="product-price-row">
+                            <span class="product-price">${{ product.price }}</span>
+                            <span class="product-rating">
+                                <i class="fas fa-star"></i> {{ product.rating }}
+                            </span>
+                        </div>
+                        <a href="/product/{{ product.id }}" class="view-btn">
+                            <i class="fas fa-eye"></i> View Details
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Based on Your Views -->
+        <section style="margin-bottom: 60px;">
+            <div class="section-header">
+                <h2><i class="fas fa-eye"></i> Based on Your Recent Views</h2>
+            </div>
+            
+            <div class="product-grid">
+                {% for product in content_based %}
+                <div class="product-card">
+                    <span class="product-badge">{{ product.score }}% Match</span>
+                    <div class="product-image">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">{{ product.category }}</div>
+                        <h3 class="product-title">{{ product.name }}</h3>
+                        <div class="product-price-row">
+                            <span class="product-price">${{ product.price }}</span>
+                            <span class="product-rating">
+                                <i class="fas fa-star"></i> {{ product.rating }}
+                            </span>
+                        </div>
+                        <a href="/product/{{ product.id }}" class="view-btn">
+                            <i class="fas fa-eye"></i> View Details
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Why These Recommendations -->
+        <section style="background: white; padding: 40px; border-radius: 20px; margin-bottom: 60px;">
+            <h2 style="margin-bottom: 30px; text-align: center;">How We Recommend Products</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center;">
+                <div>
+                    <i class="fas fa-users" style="font-size: 2.5rem; color: #667eea; margin-bottom: 15px;"></i>
+                    <h3>Collaborative Filtering</h3>
+                    <p style="color: #666;">Users with similar tastes</p>
+                </div>
+                <div>
+                    <i class="fas fa-tags" style="font-size: 2.5rem; color: #667eea; margin-bottom: 15px;"></i>
+                    <h3>Content-Based</h3>
+                    <p style="color: #666;">Similar product features</p>
+                </div>
+                <div>
+                    <i class="fas fa-chart-line" style="font-size: 2.5rem; color: #667eea; margin-bottom: 15px;"></i>
+                    <h3>Popularity</h3>
+                    <p style="color: #666;">Trending products</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>AI Recommender uses advanced machine learning to find products you'll love.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/products">Products</a></li>
+                    <li><a href="/recommendations">Recommendations</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> support@airecommender.com</li>
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AI Recommender. Made with <i class="fas fa-heart" style="color: #ff4757;"></i> for smart shopping</p>
+        </div>
+    </footer>
+</body>
+</html>

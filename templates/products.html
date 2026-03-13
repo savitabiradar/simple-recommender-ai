@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - AI Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🤖 AI Shop</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/products">Products</a>
+                <a href="/recommendations">For You</a>
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-shopping-cart"></i></a>
+            </div>
+            <div class="user-badge">
+                <i class="fas fa-user"></i> Guest
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1 style="font-size: 2.5rem; margin: 40px 0 20px;">All Products</h1>
+        
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-title">Filter by Category:</div>
+            <div class="filter-buttons">
+                <a href="/products?category=all" class="filter-btn {% if selected == 'all' %}active{% endif %}">
+                    <i class="fas fa-border-all"></i> All
+                </a>
+                {% for category in categories %}
+                <a href="/products?category={{ category }}" class="filter-btn {% if selected == category %}active{% endif %}">
+                    <i class="fas fa-tag"></i> {{ category }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Product Count -->
+        <p style="margin-bottom: 20px; color: #666;">
+            <i class="fas fa-cube"></i> {{ products|length }} products found
+        </p>
+
+        <!-- Products Grid -->
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">{{ product.category }}</div>
+                    <h3 class="product-title">{{ product.name }}</h3>
+                    <p class="product-description">{{ product.description[:60] }}...</p>
+                    <div class="product-price-row">
+                        <span class="product-price">${{ product.price }}</span>
+                        <span class="product-rating">
+                            <i class="fas fa-star"></i> {{ product.rating }}
+                        </span>
+                    </div>
+                    <a href="/product/{{ product.id }}" class="view-btn">
+                        <i class="fas fa-eye"></i> View Details
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>AI Recommender is your smart shopping assistant, using cutting-edge machine learning to find the perfect products for you.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/products">Products</a></li>
+                    <li><a href="/recommendations">Recommendations</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="/products?category=Electronics">Electronics</a></li>
+                    <li><a href="/products?category=Sports">Sports</a></li>
+                    <li><a href="/products?category=Home">Home</a></li>
+                    <li><a href="/products?category=Fashion">Fashion</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> support@airecommender.com</li>
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AI Recommender. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
